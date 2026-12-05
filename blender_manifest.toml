@@ -1,0 +1,32 @@
+schema_version = "1.0.0"
+
+id = "pref_pass"
+version = "0.1.0"
+name = "Pref Pass"
+tagline = "Rest position pass that sticks to the surface, for comp masks"
+maintainer = "Danilo de Lucio"
+type = "add-on"
+
+website = "https://github.com/danilodelucio/Blender_Pref_Pass"
+tags = ["Render", "Compositing", "Material"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Danilo de Lucio"]
+
+# What `blender --command extension build` leaves out of the zip.
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.git/",
+  "/.gitignore",
+  "/lab/",
+  "/dist/",
+  "/docs/",
+  "/tests/",
+  "/build.sh",
+  "*.md",
+  "*.blend1",
+  "*.zip",
+]
