@@ -14,8 +14,8 @@ def _draw(self, context):
     layout = self.layout
     layout.use_property_split = True
     layout.use_property_decorate = False
-    col = layout.column(heading="Add-on")
-    col.prop(view_layer, "pref_pass", text="Pref")
+    # No heading: the row reads like one more of the panel's own passes.
+    layout.column().prop(view_layer, "pref_pass", text="Pref")
 
 
 _appended = []
