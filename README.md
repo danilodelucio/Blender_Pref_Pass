@@ -1,6 +1,13 @@
 # Pref Pass
 ### A position pass that sticks to the surface
 
+[![Blender 4.2+](https://img.shields.io/badge/Blender-4.2%2B-E87D0D?logo=blender&logoColor=white)](https://www.blender.org/download/)
+[![Release](https://img.shields.io/github/v/release/danilodelucio/Blender_Pref_Pass?label=release&color=blue)](https://github.com/danilodelucio/Blender_Pref_Pass/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/danilodelucio/Blender_Pref_Pass/total?color=brightgreen)](https://github.com/danilodelucio/Blender_Pref_Pass/releases)
+[![Cycles | EEVEE](https://img.shields.io/badge/Cycles%20%7C%20EEVEE-supported-5A5A5A)](#-blender-compatibility)
+[![License: GPL-3.0](https://img.shields.io/github/license/danilodelucio/Blender_Pref_Pass?color=lightgrey)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/danilodelucio/Blender_Pref_Pass?color=yellow)](https://github.com/danilodelucio/Blender_Pref_Pass/stargazers)
+
 <img width="1921" height="823" alt="Blender Pref Pass - Cover v1" src="https://github.com/user-attachments/assets/c555723c-cc8a-4adb-a1cc-8078dcd72d27" />
 
 <br>✅ One checkbox in the **View Layer → Passes → Data** panel, right next to Z, Mist and Position;
@@ -50,7 +57,40 @@ Everything the checkbox sets up is saved in the `.blend` file (the AOV, the node
 - **Pref Pass** was developed in **Blender 5.3** and works with **Blender 4.2 or newer**.
 
 # 📥 Download & Install
-<!-- Install instructions once it's released -->
+There are two ways to install **Pref Pass**. Pick the one you like best:
+
+<details>
+<summary><b>🧩 Blender Extensions (inside Blender)</b></summary>
+<br>
+
+> _**Pref Pass** has been submitted to Blender Extensions and is [waiting for review](https://extensions.blender.org/approval-queue/pref-pass/). Until it's approved, it won't show up in **Get Extensions** yet, so use **Download Zip** for now. Thanks for your patience!_
+
+Once it's approved, you'll be able to install it right inside Blender:
+
+- Go to _Edit → Preferences → Get Extensions_;
+- If it's your first time there, click **Allow Online Access**;
+- Search for **Pref Pass** and click **Install**.
+
+> _This is the recommended way: Blender will let you know when a new version is out, and you can update it from the same place._
+
+</details>
+
+<details>
+<summary><b>📦 Download Zip</b></summary>
+<br>
+
+- ⬇️ [**Download Pref Pass**](https://github.com/danilodelucio/Blender_Pref_Pass/releases/download/v0.1.0/Blender_Pref_Pass-0.1.0.zip);
+- In Blender, go to _Edit → Preferences → Add-ons_;
+- Click the **⌄** menu at the top right and choose **Install from Disk...**;
+- Select the `.zip` you downloaded (no need to unzip it).
+
+> _Installed this way, Blender won't update it for you. Come back here for new versions, or switch to **Blender Extensions** to get updates automatically._
+
+</details>
+
+Now go to _View Layer → Passes → Data_ and tick **Pref**.
+
+Enjoy!
 
 # 📜 License
 
