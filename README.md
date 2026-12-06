@@ -26,8 +26,8 @@ Blender's own **Position** pass is in **world** space: when the object moves, th
 
 | Pass | Space | Follows animation | Follows deformation |
 |---|---|---|---|
-| Position (Blender) | World | ❌ | ❌ |
-| **Pref** | Object, at rest | ✅ | ✅ |
+| Position | World | ❌ | ❌ |
+| Pref | Object, at rest | ✅ | ✅ |
 
 <img width="1172" height="1998" alt="pref_cam01_layerContactSheet_v001" src="https://github.com/user-attachments/assets/a211e837-1b48-4fb0-b891-26487417ab2d" />
 
