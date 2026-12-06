@@ -22,10 +22,12 @@ Blender's own **Position** pass is in **world** space: when the object moves, th
 | Position (Blender) | World | ❌ | ❌ |
 | **Pref** | Object, at rest | ✅ | ✅ |
 
+<img width="1172" height="1998" alt="pref_cam01_layerContactSheet_v001" src="https://github.com/user-attachments/assets/a211e837-1b48-4fb0-b891-26487417ab2d" />
+
 # 🎥 How it works
 Tick **Pref** in _View Layer → Passes → Data_ and render. That's it!
 
-<!-- Screenshot: the Pref checkbox in the Data panel -->
+<img width="454" height="531" alt="image" src="https://github.com/user-attachments/assets/b60993b6-522f-483e-a11a-c9e5c239e821" />
 
 The pass shows up as a **Pref** output on the _Render Layers_ node and as a `Pref` layer in multilayer EXRs, ready to use in your compositor.
 
