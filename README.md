@@ -1,7 +1,7 @@
 # Pref Pass
 ### A position pass that sticks to the surface
 
-<!-- Cover image -->
+<img width="1921" height="823" alt="Blender Pref Pass - Cover v1" src="https://github.com/user-attachments/assets/c555723c-cc8a-4adb-a1cc-8078dcd72d27" />
 
 <br>✅ One checkbox in the **View Layer → Passes → Data** panel, right next to Z, Mist and Position;
 <br>✅ Sticks to the surface through **animation and deformation** (rigs, shape keys, modifiers);
@@ -29,8 +29,6 @@ Tick **Pref** in _View Layer → Passes → Data_ and render. That's it!
 
 <img width="454" height="531" alt="image" src="https://github.com/user-attachments/assets/b60993b6-522f-483e-a11a-c9e5c239e821" />
 
-The pass shows up as a **Pref** output on the _Render Layers_ node and as a `Pref` layer in multilayer EXRs, ready to use in your compositor.
-
 Behind the scenes, the checkbox:
 - adds a **Pref** AOV to the view layer;
 - turns on **Rest Position** (_Object Data → Shape Keys_) on every mesh, which stores each point's position before deformation;
@@ -42,8 +40,8 @@ New objects and materials are picked up as you add them. Untick the checkbox and
 - **Objects without a material** have nothing to write the pass, so they render black in Pref: give them a material.
 - **Meshes only:** curves, text, hair/particles and other non-mesh objects render black in Pref.
 - **Linked materials and objects** (from another `.blend` file) can't be edited, so set them up in their own file.
-- The **Pref** AOV also appears in the _Shader AOV_ list: that's how Blender shows add-on passes. Leave it there; unticking **Pref** removes it.
-- Like any position pass, edges are anti-aliased: values blend where the object meets the background.
+- The **Pref** AOV also appears in the _Shader AOV_ list: that's how Blender shows add-on passes. Leave it there, or untick **Pref** to remove it.
+- Like any position pass, _edges are anti-aliased_: values blend where the object meets the background.
 
 # 🖥️ Render farms & command line
 Everything the checkbox sets up is saved in the `.blend` file (the AOV, the node group in each material and Rest Position on each mesh), so **the farm renders the Pref pass even without Pref Pass installed**.
