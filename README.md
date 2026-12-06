@@ -10,10 +10,10 @@
 <br>✅ Renders on the farm **even without the add-on** installed;
 <br>✅ Free and open source, for personal **and commercial** work.
 
-<!-- GIF: a P Matte mask sticking to an animated character -->
-
 # 🎯 What is a Pref pass?
 **Pref** (position reference) is the position of each point of a model **at rest**: in the object's own space, before any animation or deformation. In comp it works like a 3D coordinate glued to the surface, so a mask made from it (a _P Matte_ / _Position Mask_ in Nuke, for example) **stays on the same spot of the model** while it moves, bends or deforms.
+
+<img width="1172" height="998" alt="pref_cam02_layerContactSheet_v003" src="https://github.com/user-attachments/assets/6d0ec183-8c80-4160-a3ac-0135785cc72b" />
 
 Blender's own **Position** pass is in **world** space: when the object moves, the values under a point change and the mask slides off. Pref doesn't.
 
