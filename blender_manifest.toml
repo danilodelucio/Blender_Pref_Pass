@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "pref_pass"
-version = "0.1.0"
+version = "0.1.1"
 name = "Pref Pass"
 tagline = "One-click Pref pass for every material"
 maintainer = "Danilo de Lucio"
