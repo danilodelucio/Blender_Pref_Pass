@@ -32,14 +32,11 @@ def _on_toggle(view_layer, _context):
 
 @persistent
 def _on_depsgraph(_scene, depsgraph):
+    # Not frame_change: this is here to set up materials and objects created
+    # after the checkbox was turned on (new material, appended asset...), which
+    # a frame change never reports. It only looks at the IDs in this update.
     if core.wanted():
         _guarded(core.sync_updates, depsgraph)
-
-
-@persistent
-def _on_load(_dummy):
-    ui.register()
-    _guarded(core.sync)
 
 
 @persistent
@@ -52,7 +49,6 @@ def _on_render_init(_scene):
 
 _HANDLERS = (
     (bpy.app.handlers.depsgraph_update_post, _on_depsgraph),
-    (bpy.app.handlers.load_post, _on_load),
     (bpy.app.handlers.render_init, _on_render_init),
 )
 
@@ -70,12 +66,17 @@ def register():
         update=_on_toggle,
     )
     ui.register()
+    # One more try once startup has finished, in case a render engine add-on
+    # registers its Data passes panel after this one (runs once).
+    bpy.app.timers.register(ui.register, first_interval=0.5)
     for handlers, func in _HANDLERS:
         if func not in handlers:
             handlers.append(func)
 
 
 def unregister():
+    if bpy.app.timers.is_registered(ui.register):
+        bpy.app.timers.unregister(ui.register)
     for handlers, func in _HANDLERS:
         if func in handlers:
             handlers.remove(func)

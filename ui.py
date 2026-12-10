@@ -22,8 +22,9 @@ _appended = []
 
 
 def register():
-    """Join the Data panels that exist now; called again after a file loads, in
-    case a render engine registered its panels after this add-on."""
+    """Join the Data panels that exist now; called once more by a timer after
+    startup, in case a render engine registered its panels after this add-on.
+    Returns None so the timer doesn't repeat."""
     for name in _PANELS:
         panel = getattr(bpy.types, name, None)
         if panel is not None and panel not in _appended:

@@ -11,6 +11,10 @@ ATTRIBUTE = "rest_position"        # written by Object.add_rest_position_attribu
 GROUP_TAG = "pref_pass_group"      # ID property marking our node group (survives a rename)
 REST_TAG = "pref_pass_rest"        # object ID property: we turned its Rest Position on
 
+# session_uid of the materials already set up this session, so the depsgraph
+# handler skips them with a set lookup instead of walking their nodes again.
+_done = set()
+
 
 # ---------------------------------------------------------------------------
 # State
@@ -151,8 +155,10 @@ def sync():
         clear_all()
         return
     group = ensure_group()
+    _done.clear()
     for material in bpy.data.materials:
         ensure_material(material, group)
+        _done.add(material.session_uid)
     for obj in bpy.data.objects:
         ensure_object(obj)
     for scene in bpy.data.scenes:
@@ -163,6 +169,7 @@ def sync():
 
 def clear_all():
     """Undo the whole setup (no view layer wants the pass any more)."""
+    _done.clear()
     group = find_group()
     if group is not None:
         for material in bpy.data.materials:
@@ -173,18 +180,27 @@ def clear_all():
         clear_object(obj)
 
 
+def _ensure_new_material(material, group):
+    if material.session_uid in _done:
+        return group
+    group = group or ensure_group()
+    ensure_material(material, group)
+    _done.add(material.session_uid)
+    return group
+
+
 def sync_updates(depsgraph):
-    """Cheap pass over what just changed (new objects, new materials)."""
+    """Cheap pass over what just changed: only materials not seen yet are
+    looked at, so playback (objects updating every frame) costs a set lookup
+    per material slot."""
+    if not (depsgraph.id_type_updated("MATERIAL") or depsgraph.id_type_updated("OBJECT")):
+        return
     group = None
     for update in depsgraph.updates:
         idblock = getattr(update.id, "original", update.id)
         if isinstance(idblock, bpy.types.Material):
-            group = group or ensure_group()
-            ensure_material(idblock, group)
+            group = _ensure_new_material(idblock, group)
         elif isinstance(idblock, bpy.types.Object) and idblock.type == "MESH":
             ensure_object(idblock)
-            materials = object_materials(idblock)
-            if materials:
-                group = group or ensure_group()
-                for material in materials:
-                    ensure_material(material, group)
+            for material in object_materials(idblock):
+                group = _ensure_new_material(material, group)
