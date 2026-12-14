@@ -3,9 +3,9 @@
 ## Files
 | File | What |
 |---|---|
-| `__init__.py` | `ViewLayer.pref_pass` (the checkbox), `pref_pass.update` (the Update button), add-on preferences (`auto_update`), app handlers |
+| `__init__.py` | `ViewLayer.pref_pass` (the checkbox), add-on preferences (`auto_update`), app handlers |
 | `core.py` | the setup: Pref AOV per view layer, shared "Pref Pass" node group, one group node per material, Rest Position on meshes; `sync()` / `clear_all()` / `sync_updates()` |
-| `ui.py` | draws the checkbox at the end of `CYCLES_RENDER_PT_passes_data` and `VIEWLAYER_PT_eevee_layer_passes_data` (panel `append` in `register()`; no timers: review asked not to re-register after register()) plus the Update button while the checkbox is on |
+| `ui.py` | draws the checkbox at the end of `CYCLES_RENDER_PT_passes_data` and `VIEWLAYER_PT_eevee_layer_passes_data` (panel `append` in `register()`; no timers: review asked not to re-register after register()) |
 | `build.sh` | validate + build with `blender --command extension build` (`dist/Blender_Pref_Pass-<version>.zip`) + install into the real Blender (flatpak); `--zip` = build only |
 | `tests/run.sh`, `tests/check.py` (local only, git-ignored) | build, install into a throwaway profile (`~/dl-pipeline/local/pref-test`, isolated with `BLENDER_USER_RESOURCES`), headless checks with real Cycles / EEVEE renders read back with OpenImageIO, then a render of the saved file in a second profile **without** the add-on |
 
@@ -18,15 +18,17 @@
   only reverts those.
 - `core.sync()` is idempotent. Called when a checkbox changes and at `render_init` only in
   background mode (main thread; F12 inside Blender runs `render_init` off the main thread, so there new data
-  comes from the Update button or Auto Update).
+  comes from ticking the checkbox again or Auto Update).
 - No `load_post` handler (extensions.blender.org review: walking every material/object at load slows heavy
   scenes). The setup is saved in the .blend, so a file needs nothing at load.
-- New materials/objects added after the checkbox went on: the **Update** button (`pref_pass.update`, runs
-  `core.sync()`). The `depsgraph_update_post` handler is opt-in (add-on preference **Auto Update**, off by
+- New materials/objects added after the checkbox went on: tick the checkbox again (runs `core.sync()`; no
+  extra button, so the row stays like a native pass). The `depsgraph_update_post` handler is opt-in (add-on preference **Auto Update**, off by
   default; 2nd extensions.blender.org review: depsgraph handlers are fragile and clash with other add-ons that
   upgrade node trees) and returns at once when it's off. When on, it returns unless materials or objects were
   updated, then only looks at the updated IDs. Materials already set up are remembered by `session_uid`
   (`core._done`), so playback costs a set lookup per material slot. A re-entry guard stops it from reacting to its own writes.
+- Removing the AOV from Python leaves its output socket on the compositor's Render Layers nodes until they
+  update, so `clear_view_layer()` calls `update()` on them (Blender 5 node groups and Blender 4 `scene.node_tree`).
 - Turning one view layer off removes only its AOV; the node group, the group nodes and Rest Position go when no
   view layer of any scene wants the pass.
 - Blender 5 multilayer EXRs are multi-part: each pass is its own part (`ViewLayer.Pref`), so readers have to

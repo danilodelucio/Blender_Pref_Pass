@@ -34,26 +34,11 @@ def _on_toggle(view_layer, _context):
 def _on_depsgraph(_scene, depsgraph):
     # Only with "Auto Update" on in the add-on preferences (off by default):
     # sets up materials and objects created after the checkbox was turned on.
-    # Otherwise the Update button next to the checkbox does it on demand.
+    # Otherwise ticking the checkbox again does it.
     if not core.auto_update():
         return
     if core.wanted():
         _guarded(core.sync_updates, depsgraph)
-
-
-class PREF_PASS_OT_update(bpy.types.Operator):
-    """Set up the materials and objects added since the Pref pass was turned on"""
-    bl_idname = "pref_pass.update"
-    bl_label = "Update Pref Pass"
-    bl_options = {"REGISTER", "UNDO"}
-
-    @classmethod
-    def poll(cls, _context):
-        return core.wanted()
-
-    def execute(self, _context):
-        _guarded(core.sync)
-        return {"FINISHED"}
 
 
 class PREF_PASS_AP_preferences(bpy.types.AddonPreferences):
@@ -63,7 +48,7 @@ class PREF_PASS_AP_preferences(bpy.types.AddonPreferences):
         name="Auto Update",
         description=(
             "Set up new materials and objects as soon as they are added (uses a depsgraph handler). "
-            "Off: use the Update button next to the Pref checkbox"
+            "Off: untick and tick Pref again to set them up"
         ),
         default=False,
     )
@@ -80,7 +65,7 @@ def _on_render_init(_scene):
         _guarded(core.sync)
 
 
-_CLASSES = (PREF_PASS_OT_update, PREF_PASS_AP_preferences)
+_CLASSES = (PREF_PASS_AP_preferences,)
 
 _HANDLERS = (
     (bpy.app.handlers.depsgraph_update_post, _on_depsgraph),

@@ -12,7 +12,7 @@
 
 <br>✅ One checkbox in the **View Layer → Passes → Data** panel, right next to Z, Mist and Position;
 <br>✅ Sticks to the surface through **animation and deformation** (rigs, shape keys, modifiers);
-<br>✅ Sets up **every material** for you, and the ones you add later with one click (or automatically);
+<br>✅ Sets up **every material** for you, and the ones you add later (automatically, if you want);
 <br>✅ Works with **Cycles** and **EEVEE**;
 <br>✅ Renders on the farm **even without the add-on** installed;
 <br>✅ Free and open source, for personal **and commercial** work.
@@ -41,7 +41,7 @@ Behind the scenes, the checkbox:
 - turns on **Rest Position** (_Object Data → Shape Keys_) on every mesh, which stores each point's position before deformation;
 - adds a small **Pref Pass** node group to every material, sending that position to the AOV.
 
-Added objects or materials after ticking it? Click the **Update** button (🔄) next to the checkbox to set them up too. Prefer it automatic? Turn on **Auto Update** in the add-on's preferences (_Edit → Preferences → Add-ons → Pref Pass_). Command line renders pick them up on their own.
+Added objects or materials after ticking it? Untick and tick **Pref** again to set them up too. Prefer it automatic? Turn on **Auto Update** in the add-on's preferences (_Edit → Preferences → Add-ons → Pref Pass_). Command line renders pick them up on their own.
 
 Untick the checkbox and everything it added goes away (Rest Position stays on where you had turned it on yourself).
 

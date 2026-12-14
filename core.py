@@ -148,6 +148,26 @@ def clear_view_layer(view_layer):
     aov = view_layer.aovs.get(PASS_NAME)
     if aov is not None:
         view_layer.aovs.remove(aov)
+        _refresh_render_layer_nodes()
+
+
+def _compositor_trees():
+    for group in bpy.data.node_groups:          # Blender 5: compositor node groups
+        if group.bl_idname == "CompositorNodeTree":
+            yield group
+    for scene in bpy.data.scenes:               # Blender 4: the scene's own tree
+        tree = getattr(scene, "node_tree", None)
+        if tree is not None:
+            yield tree
+
+
+def _refresh_render_layer_nodes():
+    """Removing an AOV from Python leaves its output on the compositor's Render
+    Layers nodes until they update: make them drop it now."""
+    for tree in _compositor_trees():
+        for node in tree.nodes:
+            if node.bl_idname == "CompositorNodeRLayers":
+                node.update()
 
 
 # ---------------------------------------------------------------------------
