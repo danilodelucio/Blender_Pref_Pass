@@ -25,6 +25,12 @@ def wanted():
     return any(vl.pref_pass for sc in bpy.data.scenes for vl in sc.view_layers)
 
 
+def auto_update():
+    """The add-on preference: follow new materials/objects with the depsgraph handler."""
+    addon = bpy.context.preferences.addons.get(__package__)
+    return bool(addon and addon.preferences and addon.preferences.auto_update)
+
+
 def _editable(idblock):
     return idblock.library is None and getattr(idblock, "override_library", None) is None
 

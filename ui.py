@@ -15,16 +15,19 @@ def _draw(self, context):
     layout.use_property_split = True
     layout.use_property_decorate = False
     # No heading: the row reads like one more of the panel's own passes.
-    layout.column().prop(view_layer, "pref_pass", text="Pref")
+    row = layout.row(align=True)
+    row.prop(view_layer, "pref_pass", text="Pref")
+    if view_layer.pref_pass:
+        # Picks up materials/objects added later (automatic only with the
+        # add-on's "Auto Update" preference on).
+        row.operator("pref_pass.update", text="", icon="FILE_REFRESH")
 
 
 _appended = []
 
 
 def register():
-    """Join the Data panels that exist now; called once more by a timer after
-    startup, in case a render engine registered its panels after this add-on.
-    Returns None so the timer doesn't repeat."""
+    """Join the Data passes panels of the render engines."""
     for name in _PANELS:
         panel = getattr(bpy.types, name, None)
         if panel is not None and panel not in _appended:

@@ -32,20 +32,55 @@ def _on_toggle(view_layer, _context):
 
 @persistent
 def _on_depsgraph(_scene, depsgraph):
-    # Not frame_change: this is here to set up materials and objects created
-    # after the checkbox was turned on (new material, appended asset...), which
-    # a frame change never reports. It only looks at the IDs in this update.
+    # Only with "Auto Update" on in the add-on preferences (off by default):
+    # sets up materials and objects created after the checkbox was turned on.
+    # Otherwise the Update button next to the checkbox does it on demand.
+    if not core.auto_update():
+        return
     if core.wanted():
         _guarded(core.sync_updates, depsgraph)
+
+
+class PREF_PASS_OT_update(bpy.types.Operator):
+    """Set up the materials and objects added since the Pref pass was turned on"""
+    bl_idname = "pref_pass.update"
+    bl_label = "Update Pref Pass"
+    bl_options = {"REGISTER", "UNDO"}
+
+    @classmethod
+    def poll(cls, _context):
+        return core.wanted()
+
+    def execute(self, _context):
+        _guarded(core.sync)
+        return {"FINISHED"}
+
+
+class PREF_PASS_AP_preferences(bpy.types.AddonPreferences):
+    bl_idname = __package__
+
+    auto_update: bpy.props.BoolProperty(
+        name="Auto Update",
+        description=(
+            "Set up new materials and objects as soon as they are added (uses a depsgraph handler). "
+            "Off: use the Update button next to the Pref checkbox"
+        ),
+        default=False,
+    )
+
+    def draw(self, _context):
+        self.layout.prop(self, "auto_update")
 
 
 @persistent
 def _on_render_init(_scene):
     # Command line / farm renders run on the main thread: a last check before
-    # rendering. Inside Blender the depsgraph handler already kept things in line.
+    # rendering (new materials picked up even without Auto Update).
     if bpy.app.background:
         _guarded(core.sync)
 
+
+_CLASSES = (PREF_PASS_OT_update, PREF_PASS_AP_preferences)
 
 _HANDLERS = (
     (bpy.app.handlers.depsgraph_update_post, _on_depsgraph),
@@ -54,6 +89,8 @@ _HANDLERS = (
 
 
 def register():
+    for cls in _CLASSES:
+        bpy.utils.register_class(cls)
     bpy.types.ViewLayer.pref_pass = bpy.props.BoolProperty(
         name="Pref",
         description=(
@@ -66,19 +103,16 @@ def register():
         update=_on_toggle,
     )
     ui.register()
-    # One more try once startup has finished, in case a render engine add-on
-    # registers its Data passes panel after this one (runs once).
-    bpy.app.timers.register(ui.register, first_interval=0.5)
     for handlers, func in _HANDLERS:
         if func not in handlers:
             handlers.append(func)
 
 
 def unregister():
-    if bpy.app.timers.is_registered(ui.register):
-        bpy.app.timers.unregister(ui.register)
     for handlers, func in _HANDLERS:
         if func in handlers:
             handlers.remove(func)
     ui.unregister()
     del bpy.types.ViewLayer.pref_pass
+    for cls in reversed(_CLASSES):
+        bpy.utils.unregister_class(cls)
