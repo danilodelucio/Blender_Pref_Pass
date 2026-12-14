@@ -81,7 +81,7 @@ Once it's approved, you'll be able to install it right inside Blender:
 <summary><b>📦 Download Zip</b></summary>
 <br>
 
-- ⬇️ [**Download Pref Pass**](https://github.com/danilodelucio/Blender_Pref_Pass/releases/download/v0.1.1/Blender_Pref_Pass-0.1.1.zip);
+- ⬇️ [**Download Pref Pass**](https://github.com/danilodelucio/Blender_Pref_Pass/releases/download/v0.1.2/Blender_Pref_Pass-0.1.2.zip);
 - In Blender, go to _Edit → Preferences → Add-ons_;
 - Click the **⌄** menu at the top right and choose **Install from Disk...**;
 - Select the `.zip` you downloaded (no need to unzip it).
