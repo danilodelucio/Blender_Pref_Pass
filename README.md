@@ -65,6 +65,8 @@ There are two ways to install **Pref Pass**. Pick the one you like best:
 <summary><b>🧩 Blender Extensions (inside Blender)</b></summary>
 <br>
 
+<img width="1096" height="360" alt="Screenshot_20261220_190108" src="https://github.com/user-attachments/assets/69d15133-d728-4b7c-90b9-eeb536a89bf4" />
+
 **Pref Pass** is on the official [Blender Extensions](https://extensions.blender.org/add-ons/pref-pass/) platform, so you can install it right inside Blender:
 
 - Go to _Edit → Preferences → Get Extensions_;
