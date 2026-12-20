@@ -94,6 +94,23 @@ Now go to _View Layer → Passes → Data_ and tick **Pref**.
 
 Enjoy!
 
+# ☢️ How to use in Nuke
+
+You will need a node that can read position data and turn it into a matte. In this example I'm using **P_Matte**, a free gizmo available on [Nukepedia](https://www.nukepedia.com/tools/gizmos/keyer/p_matte/).
+
+<details>
+  <summary><b>P_Matte</b></summary>
+<br>
+
+<img width="100%" alt="Screencast_20261220_201506" src="https://github.com/user-attachments/assets/97377861-cb45-4f1c-9c8e-1164f2762b60" />
+
+1. Connect your render to the `P_Matte` node.
+2. Set **position data** to `Pref`.
+3. View the **alpha** channel in the Viewer.
+4. Enable the **center** color picker and `Ctrl`-click on the image to sample the point where you want the matte.
+
+</details>
+
 # 📜 License
 
 **Pref Pass** is free and open source, released under the [GNU GPL v3](LICENSE) (the same license as Blender itself), and you can use it for personal **and commercial** projects, at no cost.
